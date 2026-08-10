@@ -85,7 +85,8 @@ export function useSEO({
     const title = forcedTitle ?? entry.title;
     const desc = forcedDesc ?? entry.description;
     const idx = noIndex ?? entry.noIndex ?? false;
-    const fullTitle = title.includes(suffix) ? title : `${title} | ${suffix}`;
+    // 修复:title 已包含 "KLD Stone" 时不再拼接 suffix,避免标题重复超长
+    const fullTitle = title.includes("KLD Stone") ? title : `${title} | ${suffix}`;
 
     document.title = fullTitle;
     setMeta("description", desc);

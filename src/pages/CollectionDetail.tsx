@@ -1,5 +1,6 @@
 ﻿import { useParams, Link } from "react-router-dom";
 import { optimizedImage } from "@/lib/images";
+import { useSEO } from "@/components/SEO";
 
 // ============================================================
 // Product detail page
@@ -1237,7 +1238,29 @@ export default function CollectionDetail() {
 
   const data = (id && productData[id]) ? productData[id] : productData["0"];
   const displayTitle = data.subtitle || "CUSTOM PROJECT PRODUCT";
+  const colorEn = colorLabels[data.color] || "NATURAL MARBLE";
   const intro = productIntro;
+
+  // 产品页动态 SEO:title 含产品名与颜色系,并注入 Product schema(与 prerender 静态版一致)
+  useSEO({
+    title: `${displayTitle} - ${colorEn} Waterjet Medallion | KLD Stone`,
+    description: `${displayTitle} (${data.title}) natural marble waterjet medallion in ${colorEn}. Available for floors, feature walls, countertops and custom project fabrication from KLD Stone, Shuitou China.`,
+    jsonLd: {
+      "@context": "https://schema.org",
+      "@type": "Product",
+      name: displayTitle,
+      description: `${displayTitle} natural marble medallion, ${colorEn}`,
+      image: `https://www.kldstone.com${data.heroImg}`,
+      brand: { "@type": "Brand", name: "KLD Stone" },
+      offers: {
+        "@type": "Offer",
+        priceCurrency: "USD",
+        availability: "https://schema.org/InStock",
+        itemCondition: "https://schema.org/NewCondition",
+        description: "Project-specific quotation — contact KLD Stone with drawings, dimensions and quantity.",
+      },
+    },
+  });
 
   if (!id || !productData[id]) {
     return (

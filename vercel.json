@@ -110,11 +110,5 @@
       "destination": "https://www.kldstone.cn/$1",
       "permanent": true
     }
-  ],
-  "rewrites": [
-    {
-      "source": "/((?!assets|gani-home|gani-products|brand-gallery|favicon\\.svg|robots\\.txt|sitemap\\.xml|videos).*)",
-      "destination": "/index.html"
-    }
   ]
 }
