@@ -1,4 +1,4 @@
-﻿import { Link } from "react-router-dom";
+import { Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { FaFacebookF, FaInstagram, FaLinkedinIn, FaPinterestP, FaRedditAlien, FaTiktok, FaXTwitter, FaYoutube } from "react-icons/fa6";
 import { trackEvent } from "@/lib/analytics";
@@ -139,6 +139,6 @@ export default function Footer() {
           <span>&copy; {new Date().getFullYear()} {t("footer.copyright")}</span>
         </div>
       </div>
-    </footer>
+    <div className="max-w-[1280px] mx-auto px-6 pb-5 text-sm"><a href="/engineering-cases" className="underline underline-offset-4">Engineering studies (English)</a></div></footer>
   );
 }

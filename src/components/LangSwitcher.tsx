@@ -1,4 +1,4 @@
-﻿import { useState, useRef, useEffect, useCallback, useMemo } from "react";
+import { useState, useRef, useEffect, useCallback, useMemo } from "react";
 import { useTranslation } from "react-i18next";
 import { useNavigate, useLocation } from "react-router-dom";
 
@@ -64,7 +64,7 @@ export default function LangSwitcher({ langPrefix: _langPrefix }: LangSwitcherPr
       i18n.changeLanguage(code);
       setOpen(false);
       // Navigate to same page in target language
-      const target = path ? `${path}${basePath}` : basePath;
+      const target = basePath.startsWith("/engineering-cases") ? (path ? path + "/" : basePath) : (path ? `${path}${basePath}` : basePath);
       navigate(target + location.search);
     },
     [i18n, navigate, basePath, location.search]

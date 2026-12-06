@@ -3,6 +3,7 @@
 
 import { readFileSync, writeFileSync, mkdirSync } from "fs";
 import categories from "../src/data/catalog";
+import cases from "../src/data/cases.json";
 import { join } from "path";
 
 const SITE_URL = "https://www.kldstone.com";
@@ -161,6 +162,8 @@ function ensureDir(p: string) {
 
 const collectionSource = readFileSync(join(import.meta.dirname, "../src/pages/CollectionDetail.tsx"), "utf8");
 const detailRoutes = [
+  "/engineering-cases",
+  ...cases.map(c=>"/engineering-cases/"+c.slug),
   ...Array.from(collectionSource.matchAll(/^  "(\d+)": \{/gm), m => "/collections/product/" + m[1]),
   ...categories.flatMap(c => c.products.map(p => "/catalog/" + c.key + "/" + p.id)),
 ];

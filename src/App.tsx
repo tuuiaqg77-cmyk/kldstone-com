@@ -7,6 +7,7 @@ import { InquiryListProvider } from "./context/InquiryListContext";
 import { Suspense, lazy } from "react";
 import { SUPPORTED_LANGS } from "./i18n";
 
+const EngineeringCases = lazy(() => import("./pages/EngineeringCases"));
 const Home = lazy(() => import("./pages/Home"));
 const Collections = lazy(() => import("./pages/Collections"));
 const CollectionDetail = lazy(() => import("./pages/CollectionDetail"));
@@ -48,6 +49,7 @@ function langRoutes(prefix: string): RouteRecord[] {
     { path: p("/catalog/:category"), element: <CatalogCategory /> },
     { path: p("/catalog/:category/:id"), element: <CatalogDetail /> },
   ];
+  if (!prefix) routes.push({path:"/engineering-cases",element:<EngineeringCases />},{path:"/engineering-cases/:slug",element:<EngineeringCases />});
   return routes;
 }
 

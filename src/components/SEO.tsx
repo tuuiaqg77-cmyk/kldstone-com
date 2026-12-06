@@ -94,7 +94,7 @@ export function useSEO({
     setMeta("robots", idx ? "noindex, nofollow" : "index, follow, max-image-preview:large");
     setLink("canonical", fullUrl);
     const englishUrl = SITE_URL + localePath;
-    const detail = /^\/(collections\/product\/[^/]+|catalog\/[^/]+\/[^/]+)$/.test(localePath);
+    const detail = localePath.startsWith("/engineering-cases") || /^\/(collections\/product\/[^/]+|catalog\/[^/]+\/[^/]+)$/.test(localePath);
     for (const lang of ["en", "ru", "es", "ar"]) {
       if (detail && lang !== "en") { removeLink("alternate", lang); continue; }
       setLink("alternate", lang === "en" ? englishUrl : SITE_URL + "/" + lang + (localePath === "/" ? "/" : localePath), lang);
@@ -125,7 +125,8 @@ export function useSEO({
       "@type": "Organization",
       "@id": SITE_URL + "/#organization",
       name: "KLD Stone",
-      legalName: "Fujian Nanan KLD Stone Co., Ltd.",
+      alternateName: "康利德石材",
+      sameAs: ["https://www.kldstone.cn/", "https://kldstone.stonecontact.com/"],
       url: SITE_URL,
       logo: `${SITE_URL}/favicon-kld-20260720.png`,
       email: "ztnove@gmail.com",

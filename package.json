@@ -8,7 +8,9 @@
     "build": "vite build",
     "postbuild": "tsx scripts/prerender.ts && node scripts/snapshot.mjs",
     "lint": "eslint .",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "validate:cases": "node scripts/validate-cases.mjs",
+    "prebuild": "npm run validate:cases"
   },
   "dependencies": {
     "@hookform/resolvers": "^5.2.2",

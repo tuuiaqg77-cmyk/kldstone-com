@@ -1,0 +1,32 @@
+[
+  {
+    "asset": "/cases/pattern-57/detail.webp",
+    "kind": "original-footage",
+    "timestamp": 0.7,
+    "sha256": "3ad0ea487120dd0970cb2081344668bf2f586c9deacb2ffbf357a4ca1aa8b54a"
+  },
+  {
+    "asset": "/cases/pattern-57/process.webp",
+    "kind": "original-footage",
+    "timestamp": 0.7,
+    "sha256": "afdf39277a316660b4fe926c82bea082bfed5b86b4562b04aceec6ef9e6b75e1"
+  },
+  {
+    "asset": "/cases/pattern-57/wide.webp",
+    "kind": "original-footage",
+    "timestamp": 0.7,
+    "sha256": "b7e66243d7b8f4767f7dc9560928aff51d436f0d0755338e52a458c622f85b07"
+  },
+  {
+    "asset": "/cases/pattern-57/assembly.webp",
+    "kind": "visualization",
+    "timestamp": 8,
+    "sha256": "6a4b2d0b0feaea4f5d700e8f98d176d7bb6d1d388ef74209422d369c3ff00be8"
+  },
+  {
+    "asset": "/cases/pattern-57/concept-b.webp",
+    "kind": "visualization",
+    "timestamp": 19,
+    "sha256": "83b56aaf60ea70bcd6433d94c7fdeecc4c3ffefe505c6c9e147b520ffbb98817"
+  }
+]

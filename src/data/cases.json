@@ -1,0 +1,49 @@
+[
+  {
+    "slug": "pattern-57-geometric-waterjet-inlay",
+    "title": "Geometric stone inlay: workshop sample to architectural concept",
+    "label": "Pattern 57",
+    "description": "A black, white and grey geometric waterjet inlay study using KLD Stone workshop footage, a reconstructed assembly model and a clearly labelled architectural concept. Learn what to send for a custom floor quotation.",
+    "kind": "Workshop sample and design study — not a completed installation",
+    "hero": "/cases/pattern-57/detail.webp",
+    "intro": "Pattern 57 illustrates how contrasting stone colors and a repeated angular geometry can create a continuous floor composition. The physical pattern is documented in original workshop footage. The digital assembly and architectural setting are separate visualization studies, prepared to help buyers understand design intent before technical approval.",
+    "sections": [
+      {
+        "heading": "Physical pattern and workshop evidence",
+        "text": "The original footage shows black, white and grey stone pieces forming directional triangles, diamonds and bands. A wider view shows separate patterned panels on the workshop floor. These views help buyers discuss color balance, repeat orientation, transitions between panels and visible joints before approving a dry layout. The exact stone varieties, thickness, dimensions and tolerances have not been verified for this sample.",
+        "images": [
+          {"src":"/cases/pattern-57/detail.webp","alt":"Close view of the black, white and grey geometric stone pattern","kind":"Workshop footage","caption":"Original footage: pattern detail and surface appearance."},
+          {"src":"/cases/pattern-57/process.webp","alt":"Stone inlay panels with surface residue in the workshop","kind":"Workshop footage","caption":"Original footage: an in-process view; the precise processing step is not asserted."},
+          {"src":"/cases/pattern-57/wide.webp","alt":"Separate geometric stone panels laid out on a workshop floor","kind":"Workshop footage","caption":"Original footage: separate patterned panels and overall geometry."}
+        ]
+      },
+      {
+        "heading": "Geometry reconstruction and assembly review",
+        "text": "A digital model reconstructs the visible pattern from reference footage and illustrates how individual shapes relate to the whole. This is useful for discussing joint alignment, orientation and how a pattern could be divided into manageable sections. The model is inferred visual geometry with representative materials, not an approved fabrication CAD file, measured cutting list or documented installation sequence. Production requires project-specific drawings and technical sign-off.",
+        "images": [
+          {"src":"/cases/pattern-57/assembly.webp","alt":"Digitally reconstructed individual stone shapes in an exploded arrangement","kind":"Digital reconstruction","caption":"3D assembly demonstration using inferred pattern geometry; not production CAD."}
+        ]
+      },
+      {
+        "heading": "Architectural application: evaluating a floor concept",
+        "text": "The concept places the same geometric vocabulary in a tall, arched interior to explore scale, direction and visual continuity. It is a computer-rendered design study, not a photograph of a built hotel, church or customer project. For an actual lobby or entrance, the architect should confirm finished floor boundaries, perimeter cuts, movement joints, adjoining finishes, substrate and installation requirements.",
+        "images": [
+          {"src":"/cases/pattern-57/concept-b.webp","alt":"Computer-rendered arched interior with a black white and grey geometric stone floor","kind":"Architectural concept render","caption":"Design visualization only. No completed installation, client or site is claimed."}
+        ]
+      }
+    ],
+    "buyerChecklist": [
+      "Floor plan or CAD/DXF/DWG drawing, including finished dimensions and borders.",
+      "Reference image, preferred pattern orientation and color palette; confirm natural stone selection by sample.",
+      "Application, substrate, specified thickness, surface finish, and applicable slip-resistance or other project requirements.",
+      "Total area, quantity, panel size constraints, delivery destination and target schedule.",
+      "Any dry-layout approval, labeling, packing and installation-documentation requirements."
+    ],
+    "faq": [
+      {"q":"Can KLD Stone quote a similar geometric waterjet floor from my drawing?","a":"Send your drawing, reference design, dimensions, stone preferences and destination. The factory can review the scope and prepare a project-specific quotation after confirming technical details."},
+      {"q":"Is the architectural image a completed project?","a":"No. It is a design visualization based on the pattern study. The workshop photographs are extracted from original footage; the assembly and architectural images are digital representations."},
+      {"q":"Can the reconstructed model be used directly for cutting?","a":"No. It is a communication aid. Fabrication needs verified dimensions, material and thickness specifications, joint requirements and approved shop drawings."},
+      {"q":"What affects the price of a custom inlay?","a":"Stone selection, pattern complexity, piece count and size, finished dimensions, thickness, surface treatment, packing and delivery terms affect the quotation. The sample does not establish a price or lead time."}
+    ]
+  }
+]

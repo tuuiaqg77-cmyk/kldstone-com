@@ -265,6 +265,7 @@ export default function Collections({ filter }: CollectionsProps) {
         </section>
       )}
 
+      {isMosaic && isEnglish && <section className="max-w-[1100px] mx-auto px-6 pt-6 pb-8"><Link to="/engineering-cases" className="text-[#176c35] font-semibold underline underline-offset-4">See workshop evidence and stone engineering studies →</Link></section>}
       {/* Filter Tabs */}
       {TABS.length > 0 && (
       <section className="max-w-[1400px] mx-auto px-6 pt-14 pb-6">

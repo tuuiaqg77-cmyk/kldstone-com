@@ -120,6 +120,11 @@
       ],
       "destination": "https://www.kldstone.cn/$1",
       "permanent": true
+    },
+    {
+      "source": "/:lang(ru|es|ar)/engineering-cases/:path*",
+      "destination": "/engineering-cases/:path*",
+      "permanent": false
     }
   ],
   "rewrites": [
