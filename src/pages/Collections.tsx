@@ -1,5 +1,5 @@
-﻿import { useState, useMemo } from "react";
-import { Link } from "react-router-dom";
+import { useState, useMemo } from "react";
+import { Link, useLocation } from "react-router-dom";
 import { optimizedImage } from "@/lib/images";
 import { useSEO } from "@/components/SEO";
 
@@ -202,9 +202,10 @@ const ALL_TABS = [...MARBLE_TABS, { key: "水刀拼花", label: "WATERJET MEDALL
 
 export default function Collections({ filter }: CollectionsProps) {
   const [active, setActive] = useState("全部");
-  useSEO({ title: "Natural Marble & Waterjet Medallions", description: "Premium natural marble slabs and custom waterjet medallions from KLD Stone, Shuitou, China. Browse by color family." });
+  useSEO();
 
   const isMosaic = filter === "mosaic";
+  const isEnglish = !/^\/(ru|es|ar)(?:\/|$)/.test(useLocation().pathname);
 
   const TABS = isMosaic ? [] : filter === "marble" ? MARBLE_TABS : ALL_TABS;
 
@@ -246,6 +247,23 @@ export default function Collections({ filter }: CollectionsProps) {
           </div>
         </div>
       </section>
+
+      {isMosaic && isEnglish && (
+        <section className="max-w-[1100px] mx-auto px-6 pt-14 pb-4">
+          <h2 className="text-[1.5rem] font-semibold mb-5">Custom marble waterjet medallions for architectural projects</h2>
+          <p className="text-[#111]/70 leading-relaxed mb-5">KLD Stone fabricates made-to-order natural stone floor medallions and decorative inlays for hotel lobbies, villa entrances, commercial interiors and other architectural spaces. Patterns can be adapted to your project dimensions, stone selection and design drawings.</p>
+          <h3 className="font-semibold mb-2">What to include in a quotation request</h3>
+          <p className="text-[#111]/70 leading-relaxed mb-5">Send the floor plan or CAD drawing, finished dimensions, preferred stone colors, required thickness, finish, quantity and destination. A reference image is useful if the design has not yet been drafted. Final pricing and lead time depend on the approved specification and stone availability.</p>
+          <h3 className="font-semibold mb-2">From design to fabrication</h3>
+          <p className="text-[#111]/70 leading-relaxed mb-6">The fabrication process includes design review, stone selection, waterjet cutting, dry layout, seam inspection, polishing and packing. Confirm layout and material appearance before production or shipment according to the project requirements.</p>
+          <div className="flex flex-wrap gap-6 text-sm underline underline-offset-4">
+            <Link to="/craftsmanship">View factory processes</Link>
+            <Link to="/custom">Custom stone fabrication</Link>
+            <Link to="/faq">Technical and ordering questions</Link>
+            <Link to="/contact">Request a project quotation</Link>
+          </div>
+        </section>
+      )}
 
       {/* Filter Tabs */}
       {TABS.length > 0 && (

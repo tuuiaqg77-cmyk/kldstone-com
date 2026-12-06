@@ -1,4 +1,4 @@
-﻿import { useState, useEffect, useCallback } from "react";
+import { useState, useEffect, useCallback } from "react";
 import { useTranslation } from "react-i18next";
 import { optimizedImage } from "@/lib/images";
 import { trackEvent } from "@/lib/analytics";
@@ -246,7 +246,7 @@ export default function Home() {
             {featuredMosaics.map((p, i) => (
               <Link
                 key={i}
-                to={"/collections/product/" + (p.img.match(/gani_(\d+)/) ? String(parseInt(p.img.match(/gani_(\d+)/)[1], 10) - 1) : "0")}                className="group relative block overflow-hidden bg-[#f5f5f5] aspect-square"
+                to={"/collections/product/" + (p.img.match(/gani_(\d+)/)?.[1] ? String(Number(p.img.match(/gani_(\d+)/)?.[1]) - 1) : "0")}                className="group relative block overflow-hidden bg-[#f5f5f5] aspect-square"
               >
                 <img
                   src={optimizedImage(p.img)}

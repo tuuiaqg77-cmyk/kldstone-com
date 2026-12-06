@@ -2,6 +2,7 @@
 // Generates static index.html files for each SPA route so crawlers see proper meta tags
 
 import { readFileSync, writeFileSync, mkdirSync } from "fs";
+import categories from "../src/data/catalog";
 import { join } from "path";
 
 const SITE_URL = "https://www.kldstone.com";
@@ -109,7 +110,7 @@ function renderHtml(meta: RouteMeta, path: string, prefix: string, langCfg: { ti
 
   let html = baseForRoute
     // Lang and dir
-    .replace(/<html lang="en"/, `<html lang="${langCfg.langAttr}" dir="${langCfg.dir}"`)
+    .replace(/<html\b[^>]*>/, `<html lang="${langCfg.langAttr}" dir="${langCfg.dir}">`)
     // Title
     .replace(/<title>.*?<\/title>/, `<title>${escHtml(meta.title)}</title>`)
     // Canonical
@@ -158,6 +159,19 @@ function ensureDir(p: string) {
   try { mkdirSync(p, { recursive: true }); } catch { /* ok */ }
 }
 
+const collectionSource = readFileSync(join(import.meta.dirname, "../src/pages/CollectionDetail.tsx"), "utf8");
+const detailRoutes = [
+  ...Array.from(collectionSource.matchAll(/^  "(\d+)": \{/gm), m => "/collections/product/" + m[1]),
+  ...categories.flatMap(c => c.products.map(p => "/catalog/" + c.key + "/" + p.id)),
+];
+if (new Set(detailRoutes).size !== detailRoutes.length || detailRoutes.length < 300) throw Error("Invalid detail route inventory");
+const baseHtml = readFileSync(join(DIST_DIR, "index.html"), "utf8");
+for (const route of detailRoutes) {
+  const dir = join(DIST_DIR, route.slice(1));
+  ensureDir(dir);
+  writeFileSync(join(dir, "index.html"), baseHtml);
+}
+writeFileSync(join(DIST_DIR, "404.html"), '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><meta name="robots" content="noindex,follow"><title>Page not found | KLD Stone</title></head><body><main><h1>Page not found</h1><p>The requested page is unavailable.</p><a href="/">KLD Stone home</a> · <a href="/collections">Stone collections</a> · <a href="/contact">Contact</a></main></body></html>');
 // Generate static HTML for each route in each language
 for (const [prefix, langCfg] of Object.entries(LANG_PREFIXES)) {
   for (const [route, meta] of Object.entries(ENGLISH_ROUTES)) {
@@ -177,7 +191,7 @@ for (const [prefix, langCfg] of Object.entries(LANG_PREFIXES)) {
 // Sitemap — include English routes only (x-default)
 const sitemapUrls: string[] = [];
 for (const route of Object.keys(ENGLISH_ROUTES)) {
-  if (ENGLISH_ROUTES[route].noindex) continue;
+  if (ENGLISH_ROUTES[route].noindex || route === "/landing/quote") continue;
   sitemapUrls.push(`  <url><loc>${SITE_URL}${route}</loc><changefreq>weekly</changefreq><priority>${route === "/" ? "1.0" : "0.7"}</priority></url>`);
   // Add language variants with hreflang alternates
   for (const [prefix, langCfg] of Object.entries(LANG_PREFIXES)) {
@@ -186,6 +200,8 @@ for (const route of Object.keys(ENGLISH_ROUTES)) {
     sitemapUrls.push(`  <url><loc>${SITE_URL}${langRoute}</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>`);
   }
 }
+
+for (const route of detailRoutes) sitemapUrls.push(`  <url><loc>${SITE_URL}${route}</loc></url>`);
 
 writeFileSync(
   join(DIST_DIR, "sitemap.xml"),

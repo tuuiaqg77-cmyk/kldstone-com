@@ -1,4 +1,4 @@
-﻿import { Link } from "react-router-dom";
+import { Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { optimizedImage } from "@/lib/images";
 import { useSEO } from "@/components/SEO";
@@ -23,9 +23,9 @@ export default function About() {
         <span className="text-[#111111] text-[12px] font-bold tracking-[0.18em] uppercase block text-center mb-5">
           {t("hero.title")}
         </span>
-        <h2 className="text-[var(--ink)] text-[1.4rem] font-black tracking-[0.03em] text-center mb-10">
+        <h1 className="text-[var(--ink)] text-[1.4rem] font-black tracking-[0.03em] text-center mb-10">
           {t("hero.heading")}
-        </h2>
+        </h1>
         <div className="space-y-6 text-[16px] leading-[1.9] text-[var(--muted)]">
           {paragraphs.map((p, i) => <p key={i}>{p}</p>)}
         </div>
@@ -77,7 +77,7 @@ export default function About() {
             <span className="text-[#111111] text-[12px] font-bold tracking-[0.18em] uppercase">{t("exhibition.title")}</span>
             <h2 className="text-[var(--ink)] text-[1.5rem] font-black tracking-[0.02em] mt-2 mb-5">{t("exhibition.heading")}</h2>
             <div className="space-y-4 text-[var(--muted)] text-[14px] leading-[1.8]">
-              {t("exhibition.paragraphs", { returnObjects: true }).map((p, i) => <p key={i}>{p}</p>)}
+              {(t("exhibition.paragraphs", { returnObjects: true }) as string[]).map((p, i) => <p key={i}>{p}</p>)}
             </div>
             <Link to="/contact" className="inline-block mt-6 text-[var(--ink)] text-[12px] font-bold tracking-[0.08em] border-b border-[#34c759]/20/40 pb-1 hover:text-[var(--ink)] transition-colors">
               {t("exhibition.cta")}

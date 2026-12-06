@@ -73,27 +73,35 @@ export function useSEO({
   jsonLd,
 }: SEOProps = {}) {
   const { pathname } = useLocation();
-  const { t } = useTranslation("common");
+  const { t, i18n } = useTranslation("common");
 
   const canonicalPath = pathname === "/" ? "/" : pathname.replace(/\/$/, "");
-  const fullUrl = `${SITE_URL}${canonicalPath}`;
+  const basePath = canonicalPath.replace(/^\/(ru|es|ar)(?=\/|$)/, "") || "/";
+  const isDetail = /^\/(collections\/product\/[^/]+|catalog\/[^/]+\/[^/]+)$/.test(basePath);
+  const fullUrl = SITE_URL + (isDetail ? basePath : canonicalPath);
   const image = ogImage || DEFAULT_IMAGE;
 
   useEffect(() => {
-    const suffix = t("seo.titleSuffix");
-    const entry = getSeoForPath(canonicalPath);
+    const localePath = canonicalPath.replace(/^\/(ru|es|ar)(?=\/|$)/, "") || "/";
+    const entry = getSeoForPath(localePath);
     const title = forcedTitle ?? entry.title;
     const desc = forcedDesc ?? entry.description;
     const idx = noIndex ?? entry.noIndex ?? false;
-    const fullTitle = title.includes(suffix) ? title : `${title} | ${suffix}`;
+    const fullTitle = title.includes("KLD Stone") ? title : `${title} | KLD Stone`;
 
     document.title = fullTitle;
     setMeta("description", desc);
     setMeta("robots", idx ? "noindex, nofollow" : "index, follow, max-image-preview:large");
     setLink("canonical", fullUrl);
-    setLink("alternate", fullUrl, "en");
-    setLink("alternate", `${CHINESE_URL}`, "zh-CN");
-    setLink("alternate", fullUrl, "x-default");
+    const englishUrl = SITE_URL + localePath;
+    const detail = /^\/(collections\/product\/[^/]+|catalog\/[^/]+\/[^/]+)$/.test(localePath);
+    for (const lang of ["en", "ru", "es", "ar"]) {
+      if (detail && lang !== "en") { removeLink("alternate", lang); continue; }
+      setLink("alternate", lang === "en" ? englishUrl : SITE_URL + "/" + lang + (localePath === "/" ? "/" : localePath), lang);
+    }
+    if (localePath === "/") setLink("alternate", CHINESE_URL + "/", "zh-CN");
+    else removeLink("alternate", "zh-CN");
+    setLink("alternate", englishUrl, "x-default");
 
     // Open Graph
     setMeta("og:title", fullTitle, true);
@@ -115,10 +123,11 @@ export function useSEO({
     setJsonLd("schema-organization", {
       "@context": "https://schema.org",
       "@type": "Organization",
+      "@id": SITE_URL + "/#organization",
       name: "KLD Stone",
       legalName: "Fujian Nanan KLD Stone Co., Ltd.",
       url: SITE_URL,
-      logo: `${SITE_URL}/kld-logo-web.png`,
+      logo: `${SITE_URL}/favicon-kld-20260720.png`,
       email: "ztnove@gmail.com",
       telephone: "+86 156 5906 9988",
       address: {
@@ -137,7 +146,7 @@ export function useSEO({
       "@type": "WebSite",
       name: "KLD Stone",
       url: SITE_URL,
-      inLanguage: "en",
+      inLanguage: i18n.language || "en",
     });
 
     // BreadcrumbList
@@ -165,9 +174,9 @@ export function useSEO({
 
     // Cleanup alternates on unmount so next page mount starts fresh
     return () => {
-      removeLink("alternate", "en");
+      for (const lang of ["en", "ru", "es", "ar"]) removeLink("alternate", lang);
       removeLink("alternate", "zh-CN");
       removeLink("alternate", "x-default");
     };
-  }, [forcedTitle, forcedDesc, image, fullUrl, canonicalPath, noIndex, t, jsonLd]);
+  }, [forcedTitle, forcedDesc, image, fullUrl, canonicalPath, noIndex, t, i18n.language, jsonLd]);
 }

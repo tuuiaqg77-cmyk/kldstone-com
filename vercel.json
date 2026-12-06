@@ -104,6 +104,17 @@
       "has": [
         {
           "type": "host",
+          "value": "kldstone.com"
+        }
+      ],
+      "destination": "https://www.kldstone.com/$1",
+      "permanent": true
+    },
+    {
+      "source": "/(.*)",
+      "has": [
+        {
+          "type": "host",
           "value": "kldstone.cn"
         }
       ],
@@ -113,8 +124,12 @@
   ],
   "rewrites": [
     {
-      "source": "/((?!assets|gani-home|gani-products|brand-gallery|favicon\\.svg|robots\\.txt|sitemap\\.xml|videos).*)",
-      "destination": "/index.html"
+      "source": "/:lang(ru|es|ar)/collections/product/:id",
+      "destination": "/collections/product/:id"
+    },
+    {
+      "source": "/:lang(ru|es|ar)/catalog/:category/:id",
+      "destination": "/catalog/:category/:id"
     }
   ]
 }

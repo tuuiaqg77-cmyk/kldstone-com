@@ -1,11 +1,12 @@
-﻿import { useParams, Link } from "react-router-dom";
+import { useParams, Link } from "react-router-dom";
+import { useSEO } from "@/components/SEO";
 import { optimizedImage } from "@/lib/images";
 
 // ============================================================
 // Product detail page
 // ============================================================
 
-const productData: Record<string, {
+export const productData: Record<string, {
   title: string;
   subtitle: string;
   heroImg: string;
@@ -758,126 +759,126 @@ const productData: Record<string, {
     title: "序知",
     subtitle: "Petal Line",
     heroImg: "/gani-products/gani_107_序知_large.webp",
-    color: "白色系",
+    color: "水刀拼花",
     gallery: ["/gani-products/gani_107_序知_large.webp", "/gani-products/gani_107_序知.webp"],
   },
   "107": {
     title: "点序",
     subtitle: "Dot Rhythm",
     heroImg: "/gani-products/gani_108_点序_large.webp",
-    color: "白色系",
+    color: "水刀拼花",
     gallery: ["/gani-products/gani_108_点序_large.webp", "/gani-products/gani_108_点序.webp"],
   },
   "108": {
     title: "蓝屿",
     subtitle: "Blue Isle",
     heroImg: "/gani-products/gani_109_蓝屿_large.webp",
-    color: "蓝色系",
+    color: "水刀拼花",
     gallery: ["/gani-products/gani_109_蓝屿_large.webp", "/gani-products/gani_109_蓝屿.webp"],
   },
   "109": {
     title: "摩咔",
     subtitle: "Ripple",
     heroImg: "/gani-products/gani_110_摩咔_large.webp",
-    color: "白色系",
+    color: "水刀拼花",
     gallery: ["/gani-products/gani_110_摩咔_large.webp", "/gani-products/gani_110_摩咔.webp"],
   },
   "110": {
     title: "影棠",
     subtitle: "Shadow Blossom",
     heroImg: "/gani-products/gani_111_影棠_large.webp",
-    color: "白色系",
+    color: "水刀拼花",
     gallery: ["/gani-products/gani_111_影棠_large.webp", "/gani-products/gani_111_影棠.webp"],
   },
   "111": {
     title: "观境",
     subtitle: "Vista Scape",
     heroImg: "/gani-products/gani_112_观境_large.webp",
-    color: "白色系",
+    color: "水刀拼花",
     gallery: ["/gani-products/gani_112_观境_large.webp", "/gani-products/gani_112_观境.webp"],
   },
   "112": {
     title: "岫石",
     subtitle: "Stone Breath",
     heroImg: "/gani-products/gani_113_岫石_large.webp",
-    color: "白色系",
+    color: "水刀拼花",
     gallery: ["/gani-products/gani_113_岫石_large.webp", "/gani-products/gani_113_岫石.webp"],
   },
   "113": {
     title: "橘晖",
     subtitle: "Amber Glow",
     heroImg: "/gani-products/gani_114_橘晖_large.webp",
-    color: "白色系",
+    color: "水刀拼花",
     gallery: ["/gani-products/gani_114_橘晖_large.webp", "/gani-products/gani_114_橘晖.webp"],
   },
   "114": {
     title: "银杏",
     subtitle: "Ginkgo",
     heroImg: "/gani-products/gani_115_银杏_large.webp",
-    color: "米色系",
+    color: "水刀拼花",
     gallery: ["/gani-products/gani_115_银杏_large.webp", "/gani-products/gani_115_银杏.webp"],
   },
   "115": {
     title: "晶彩",
     subtitle: "Crystalight",
     heroImg: "/gani-products/gani_116_晶彩_large.webp",
-    color: "白色系",
+    color: "水刀拼花",
     gallery: ["/gani-products/gani_116_晶彩_large.webp", "/gani-products/gani_116_晶彩.webp"],
   },
   "116": {
     title: "衍构",
     subtitle: "Stone Frost",
     heroImg: "/gani-products/gani_117_衍构_large.webp",
-    color: "白色系",
+    color: "水刀拼花",
     gallery: ["/gani-products/gani_117_衍构_large.webp", "/gani-products/gani_117_衍构.webp"],
   },
   "117": {
     title: "井构",
     subtitle: "Wellframe",
     heroImg: "/gani-products/gani_118_井构_large.webp",
-    color: "白色系",
+    color: "水刀拼花",
     gallery: ["/gani-products/gani_118_井构_large.webp", "/gani-products/gani_118_井构.webp"],
   },
   "118": {
     title: "律格",
     subtitle: "Rhythm Grid",
     heroImg: "/gani-products/gani_119_律格_large.webp",
-    color: "白色系",
+    color: "水刀拼花",
     gallery: ["/gani-products/gani_119_律格_large.webp", "/gani-products/gani_119_律格.webp"],
   },
   "119": {
     title: "十葵",
     subtitle: "Frame Arc",
     heroImg: "/gani-products/gani_120_十葵_large.webp",
-    color: "白色系",
+    color: "水刀拼花",
     gallery: ["/gani-products/gani_120_十葵_large.webp", "/gani-products/gani_120_十葵.webp"],
   },
   "120": {
     title: "钛谷",
     subtitle: "Titanium",
     heroImg: "/gani-products/gani_121_钛谷_large.webp",
-    color: "白色系",
+    color: "水刀拼花",
     gallery: ["/gani-products/gani_121_钛谷_large.webp", "/gani-products/gani_121_钛谷.webp"],
   },
   "121": {
     title: "藤屿",
     subtitle: "Vine Isle",
     heroImg: "/gani-products/gani_122_藤屿_large.webp",
-    color: "白色系",
+    color: "水刀拼花",
     gallery: ["/gani-products/gani_122_藤屿_large.webp", "/gani-products/gani_122_藤屿.webp"],
   },
   "122": {
     title: "原点",
     subtitle: "Daybreak",
     heroImg: "/gani-products/gani_123_原点_large.webp",
-    color: "白色系",
+    color: "水刀拼花",
     gallery: ["/gani-products/gani_123_原点_large.webp", "/gani-products/gani_123_原点.webp"],
   },
   "123": {
     title: "云筑",
     subtitle: "Whisper Line",
     heroImg: "/gani-products/gani_124_云筑_large.webp",
-    color: "白色系",
+    color: "水刀拼花",
     gallery: ["/gani-products/gani_124_云筑_large.webp", "/gani-products/gani_124_云筑.webp"],
   },
   "124": {
@@ -1236,8 +1237,19 @@ export default function CollectionDetail() {
   }>();
 
   const data = (id && productData[id]) ? productData[id] : productData["0"];
-  const displayTitle = data.subtitle || "CUSTOM PROJECT PRODUCT";
-  const intro = productIntro;
+  const exists = !!id && !!productData[id];
+  const mosaic = data.color === "水刀拼花";
+  const displayTitle = /[\u3400-\u9fff]/.test(data.subtitle || "") || !data.subtitle ? `${mosaic ? "Custom Waterjet Medallion" : "Custom Natural Stone"} ${String(Number(id) + 1).padStart(3, "0")}` : data.subtitle;
+  const description = mosaic
+    ? `${displayTitle} is a made-to-order stone inlay design. Request stone options, finished dimensions, thickness, finish and a factory quotation from KLD Stone.`
+    : `${displayTitle} is a natural stone selection in the KLD Stone collection. Request current slab photos, material confirmation, finish, dimensions and a project quotation.`;
+  useSEO({ title: exists ? `${displayTitle} | ${mosaic ? "Waterjet Medallion" : "Natural Stone"}` : "Product Not Found", description: exists ? description : "The requested product does not exist.", noIndex: !exists, jsonLd: exists ? {
+    "@context": "https://schema.org", "@type": "Product", name: displayTitle, sku: "KLD-STONE-" + id, description,
+    image: data.gallery.map(img => "https://www.kldstone.com" + encodeURI(optimizedImage(img))),
+    brand: {"@type": "Brand", name: "KLD Stone"}, url: "https://www.kldstone.com/collections/product/" + id,
+    category: mosaic ? "Waterjet stone medallions" : "Natural stone"
+  } : undefined });
+  const intro = [description, ...productIntro.slice(1)];
 
   if (!id || !productData[id]) {
     return (
@@ -1254,7 +1266,7 @@ export default function CollectionDetail() {
     <div className="bg-white">
       {/* Hero */}
       <section className="relative h-[55vh] min-h-[400px] bg-[#e5e5e5] overflow-hidden">
-        <img src={optimizedImage(data.heroImg)} alt="" className="w-full h-full object-cover opacity-80" />
+        <img src={optimizedImage(data.heroImg)} alt={displayTitle} className="w-full h-full object-cover opacity-80" />
         <div className="absolute inset-0 bg-black/40" />
         <div className="absolute inset-0 flex items-center justify-center text-center px-6">
           <div>
@@ -1294,7 +1306,7 @@ export default function CollectionDetail() {
         <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3">
           {data.gallery.map((src, i) => (
             <div key={i} className="overflow-hidden img-hover cursor-pointer">
-              <img src={optimizedImage(src)} alt="" className="w-full aspect-[4/3] object-cover" />
+              <img src={optimizedImage(src)} alt={`${displayTitle} - ${i + 1}`} className="w-full aspect-[4/3] object-cover" />
             </div>
           ))}
         </div>
@@ -1306,7 +1318,7 @@ export default function CollectionDetail() {
           <h2 className="text-[#111] text-[1.5rem] font-black tracking-[0.03em] mb-4">INTERESTED IN THIS PRODUCT?</h2>
           <p className="text-[#111]/50 text-[14px] mb-8">Contact Us For Samples, Technical Details, And A Project Quotation.</p>
           <Link
-            to="/contact"
+            to={`/contact?products=${encodeURIComponent(displayTitle)}`}
             className="inline-block px-10 py-3.5 bg-[#111] text-white text-[12px] font-bold tracking-[0.08em] uppercase hover:bg-[#333] transition-colors"
           >
             INQUIRE ABOUT THIS PRODUCT
